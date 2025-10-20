@@ -1,0 +1,20 @@
+[Unit]
+Description=Tower Frontend (Node.js/React)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/tower_app
+ExecStart=/home/ubuntu/.nvm/versions/node/v22.13.0/bin/node /home/ubuntu/tower_app/server.js
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/ubuntu/tower_app/frontend.log
+StandardError=append:/home/ubuntu/tower_app/frontend.log
+
+# Variáveis de ambiente
+Environment="NODE_ENV=production"
+
+[Install]
+WantedBy=multi-user.target
+
